@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rinica Resort | Luxury Hillside Getaway in Meghalaya</title>
+    <meta name="description"
+        content="Experience the serenity of Meghalaya at Rinica Resort. Scenic mountain views, swimming pools, and luxury stays just 1 hour from Guwahati.">
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR - Sticky navigation with glass effect
+         ========================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo-link">
+                <img src="./logo.jpg" alt="Rinica Resort Logo" class="nav-logo">
+                <span class="logo-text">Rinica<span class="accent">Resort</span></span>
+            </a>
+
+            <div class="nav-links desktop-only">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#stay">Stay</a>
+                <a href="#amenities">Amenities</a>
+                <a href="#events">Weddings</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="#book-now" class="btn btn-primary btn-sm desktop-only">Book Now</a>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#stay">Stay</a>
+            <a href="#amenities">Amenities</a>
+            <a href="#events">Weddings</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION - Premium Two-Column Split Layout
+         
+         LAYOUT STRATEGY:
+         - Desktop: CSS Grid with grid-template-columns: 1.1fr 0.9fr
+         - Hero__copy (left): Text + CTAs, vertically centered
+         - Hero__media (right): Video in premium framed container
+         - Text NEVER overlaps video at any viewport width
+         - Mobile: Stacks with video on top
+         ========================================== -->
+    <header id="home" class="hero">
+        <!-- Ambient mist gradient that shifts on scroll -->
+        <div class="hero__mist"></div>
+
+        <!-- Decorative mountain silhouettes (front layer) -->
+        <div class="hero__mountains"></div>
+
+        <div class="hero__grid container">
+            <!-- Left Column: Hero Copy -->
+            <div class="hero__copy">
+                <span class="hero__subtitle reveal-text">Meghalaya Hills Getaway</span>
+                <h1 class="hero__title reveal-text delay-1">Find Your Peace<br>Above the Clouds</h1>
+                <p class="hero__desc reveal-text delay-2">Ideally located 1h 20m from Guwahati. The perfect escape for
+                    families, weddings, and weekend retreats.</p>
+
+                <!-- Trip time chip -->
+                <div class="trip-chip reveal-text delay-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>~1h 20m from Guwahati</span>
+                </div>
+
+                <div class="hero__btns reveal-text delay-3">
+                    <a href="#book-now" class="btn btn-primary btn-glow">
+                        <span>Check Availability</span>
+                    </a>
+                    <a href="#events" class="btn btn-outline-light">Plan a Wedding</a>
+                </div>
+            </div>
+
+            <!-- Right Column: Video Frame -->
+            <div class="hero__media reveal-scale">
+                <div class="video-frame">
+                    <video autoplay muted loop playsinline poster="./img.jpg" class="hero-video" id="hero-video">
+                        <source src="./herovid.mp4" type="video/mp4">
+                    </video>
+                    <!-- Glass overlay for premium effect -->
+                    <div class="video-frame__glass"></div>
+                    <!-- Subtle glow effect -->
+                    <div class="video-frame__glow"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-indicator__mouse">
+                <div class="scroll-indicator__wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </header>
+
+    <!-- Wave divider -->
+    <div class="wave-divider wave-divider--dark">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path d="M0,0 C280,100 720,100 1440,0 L1440,100 L0,100 Z" fill="currentColor"></path>
+        </svg>
+    </div>
+
+    <!-- ==========================================
+         BOOKING SECTION - Premium Widget
+         ========================================== -->
+    <section id="book-now" class="booking-section">
+        <div class="container">
+            <div class="booking-widget">
+                <div class="widget-header">
+                    <div class="widget-header__text">
+                        <h3>Reserve Your Stay</h3>
+                        <p class="widget-header__subtitle">No payment required — confirm via WhatsApp</p>
+                    </div>
+                    <span id="demand-badge" class="badge badge--warning hidden">High Demand Weekend</span>
+                </div>
+                <form id="booking-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="check-in">Check In</label>
+                            <input type="date" id="check-in" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="check-out">Check Out</label>
+                            <input type="date" id="check-out" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Adults</label>
+                            <select id="guests">
+                                <option value="1">1 Adult</option>
+                                <option value="2" selected>2 Adults</option>
+                                <option value="3">3 Adults</option>
+                                <option value="4">4 Adults</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="children">Children</label>
+                            <select id="children">
+                                <option value="0" selected>No Children</option>
+                                <option value="1">1 Child</option>
+                                <option value="2">2 Children</option>
+                                <option value="3">3 Children</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-group--full">
+                            <label for="room-type">Room Type</label>
+                            <select id="room-type">
+                                <option value="standard" data-price="3500">Standard Room — ₹3,500/night</option>
+                                <option value="deluxe" data-price="5500">Deluxe Hill View — ₹5,500/night</option>
+                                <option value="family" data-price="7500">Family Suite — ₹7,500/night</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="booking-summary">
+                        <div class="booking-summary__row">
+                            <span id="avail-text">Select dates to check availability</span>
+                            <span id="nights-display" class="booking-summary__nights"></span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="avail-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="booking-summary__price">
+                            <span>Estimated Total</span>
+                            <span id="price-est" class="price-display">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="whatsapp-book-btn" class="btn btn-whatsapp btn-lg full-width">
+                            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.471-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.149-.173.198-.297.297-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z" />
+                            </svg>
+                            Reserve on WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         HIGHLIGHTS SECTION
+         ========================================== -->
+    <section class="highlights container scroll-reveal">
+        <div class="grid-4">
+            <div class="highlight-item">
+                <div class="icon-box">🏔️</div>
+                <h4>Scenic Views</h4>
+                <p>Panoramic mountain vistas right from your balcony.</p>
+            </div>
+            <div class="highlight-item">
+                <div class="icon-box">🏊</div>
+                <h4>Two Pools</h4>
+                <p>Main pool for adults and a safe baby pool for kids.</p>
+            </div>
+            <div class="highlight-item">
+                <div class="icon-box">🍽️</div>
+                <h4>Dining</h4>
+                <p>On-site restaurant serving breakfast and dinner.</p>
+            </div>
+            <div class="highlight-item">
+                <div class="icon-box">👪</div>
+                <h4>Family Friendly</h4>
+                <p>Playground, garden area, and secure environment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave divider -->
+    <div class="wave-divider wave-divider--light">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,80 C360,0 1080,0 1440,80 L1440,0 L0,0 Z" fill="currentColor"></path>
+        </svg>
+    </div>
+
+    <!-- ==========================================
+         ABOUT SECTION
+         ========================================== -->
+    <section id="about" class="about-section scroll-reveal">
+        <div class="container grid-2-bias">
+            <div class="about-text">
+                <span class="overline">Welcome</span>
+                <h2 class="section-title">A Hillside Sanctuary</h2>
+                <p class="lead">Escape the city chaos. Located in Ri Bhoi, Rinica Resort is your gateway to the clouds.
+                </p>
+                <p>Just past the Thrills Fun Park on the Guwahati-Shillong road, discover a resort designed for peace.
+                    Whether you are chasing the sunrise, planning a destination wedding, or simply need a weekend by the
+                    pool, we are ready to welcome you.</p>
+
+                <div class="rating-chip">
+                    <span class="stars">★★★★★</span>
+                    <span>4.5/5 Guest Rating</span>
+                </div>
+
+                <a href="#amenities" class="btn btn-text animated-link">Explore Amenities →</a>
+            </div>
+            <div class="about-img-wrapper">
+                <img src="./img.jpg" alt="Rinica Resort View" class="about-img">
+                <div class="floating-card">
+                    <strong>1h 20m</strong>
+                    <span>from Guwahati</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave divider -->
+    <div class="wave-divider wave-divider--accent">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+            <path d="M0,60 C480,0 960,60 1440,0 L1440,60 L0,60 Z" fill="currentColor"></path>
+        </svg>
+    </div>
+
+    <!-- ==========================================
+         STAY SECTION - Room Cards
+         ========================================== -->
+    <section id="stay" class="stay-section scroll-reveal">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="overline">Accommodations</span>
+                <h2 class="section-title">Rooms with a View</h2>
+            </div>
+
+            <div class="rooms-grid">
+                <div class="room-card">
+                    <div class="room-img-box">
+                        <img src="./img3.jpg" alt="Standard Room View">
+                    </div>
+                    <div class="room-details">
+                        <h3>Standard Hill Room</h3>
+                        <p>Cozy and comfortable, perfect for couples looking for a budget-friendly escape.</p>
+                        <ul class="amenity-list">
+                            <li>Queen Bed</li>
+                            <li>Garden View</li>
+                            <li>Free WiFi</li>
+                        </ul>
+                        <div class="room-footer">
+                            <span class="price">From ₹3,500</span>
+                            <button class="btn btn-secondary btn-sm" onclick="selectRoom('standard')">Select</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card featured">
+                    <div class="badge-pop">Popular</div>
+                    <div class="room-img-box">
+                        <img src="./img.jpg" alt="Deluxe View">
+                    </div>
+                    <div class="room-details">
+                        <h3>Deluxe View Room</h3>
+                        <p>Spacious room featuring a private balcony with uninterrupted mountain views.</p>
+                        <ul class="amenity-list">
+                            <li>King Bed</li>
+                            <li>Private Balcony</li>
+                            <li>Breakfast Inc.</li>
+                        </ul>
+                        <div class="room-footer">
+                            <span class="price">From ₹5,500</span>
+                            <button class="btn btn-primary btn-sm" onclick="selectRoom('deluxe')">Select</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-img-box">
+                        <img src="./img1.jpg" alt="Family Suite">
+                    </div>
+                    <div class="room-details">
+                        <h3>Family Suite</h3>
+                        <p>Designed for families. Extra space, easy access to the playground and pool.</p>
+                        <ul class="amenity-list">
+                            <li>2 Queen Beds</li>
+                            <li>Living Area</li>
+                            <li>Pool Access</li>
+                        </ul>
+                        <div class="room-footer">
+                            <span class="price">From ₹7,500</span>
+                            <button class="btn btn-secondary btn-sm" onclick="selectRoom('family')">Select</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         AMENITIES SECTION
+         ========================================== -->
+    <section id="amenities" class="amenities-section scroll-reveal">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="overline">Facilities</span>
+                <h2 class="section-title">Resort Amenities</h2>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <img src="./img1.jpg" alt="Swimming Pool">
+                    <div class="amenity-info">
+                        <h4>Infinity Pool</h4>
+                        <p>Main pool (10 adults) + dedicated baby pool.</p>
+                    </div>
+                </div>
+                <div class="amenity-card">
+                    <img src="./img2.jpg" alt="Night Lighting">
+                    <div class="amenity-info">
+                        <h4>Evening Ambience</h4>
+                        <p>Beautiful lighting and safe pathways.</p>
+                    </div>
+                </div>
+                <div class="amenity-card">
+                    <img src="./img3.jpg" alt="Dining Deck">
+                    <div class="amenity-info">
+                        <h4>Restaurant & Deck</h4>
+                        <p>Dine with a view of the rolling hills.</p>
+                    </div>
+                </div>
+                <div class="amenity-list-card">
+                    <h4>More Features</h4>
+                    <ul>
+                        <li>✨ Children's Playground</li>
+                        <li>✨ Secure Parking</li>
+                        <li>✨ Clean Modern Bathrooms</li>
+                        <li>✨ Event Gardens</li>
+                        <li>✨ Room Service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave divider -->
+    <div class="wave-divider wave-divider--green">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,40 Q360,80 720,40 T1440,40 L1440,80 L0,80 Z" fill="currentColor"></path>
+        </svg>
+    </div>
+
+    <!-- ==========================================
+         EVENTS SECTION - Weddings
+         ========================================== -->
+    <section id="events" class="events-section scroll-reveal">
+        <div class="container">
+            <div class="events-wrapper">
+                <div class="events-content">
+                    <span class="overline">Celebrate</span>
+                    <h2>Weddings & Events</h2>
+                    <p>Make your special day unforgettable with the backdrop of the Meghalaya hills. Rinica Resort
+                        offers a stunning open-air venue for weddings, receptions, and corporate retreats.</p>
+
+                    <!-- Event type toggle -->
+                    <div class="event-toggle">
+                        <button class="event-toggle__btn active" data-type="wedding">Weddings</button>
+                        <button class="event-toggle__btn" data-type="gathering">Family Gatherings</button>
+                    </div>
+
+                    <div class="event-features" id="event-features">
+                        <ul class="check-list" data-type="wedding">
+                            <li>Capacity for 200+ guests</li>
+                            <li>Full catering support available</li>
+                            <li>Photography-perfect scenery</li>
+                            <li>Accommodation for guests</li>
+                        </ul>
+                        <ul class="check-list hidden" data-type="gathering">
+                            <li>Intimate family celebrations</li>
+                            <li>Private pool access</li>
+                            <li>Custom menu options</li>
+                            <li>Kids entertainment area</li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/918131937463?text=Hi%20Rinica%20Resort,%20I%20am%20interested%20in%20hosting%20an%20event."
+                        class="btn btn-primary" target="_blank">Inquire for Events</a>
+                </div>
+                <div class="events-image">
+                    <img src="./img2.jpg" alt="Event Venue Night">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         GALLERY SECTION - Masonry + Lightbox
+         ========================================== -->
+    <section id="gallery" class="gallery-section scroll-reveal">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="overline">Explore</span>
+                <h2 class="section-title">Gallery</h2>
+            </div>
+            <div class="masonry-grid" id="gallery-grid">
+                <!-- Gallery images - rename to match your actual files -->
+                <div class="gallery-item"><img src="./img.jpg" alt="Mountain View" loading="lazy"></div>
+                <div class="gallery-item"><img src="./img1.jpg" alt="Pool Day" loading="lazy"></div>
+                <div class="gallery-item"><img src="./img2.jpg" alt="Pool Night" loading="lazy"></div>
+                <div class="gallery-item"><img src="./img3.jpg" alt="Deck View" loading="lazy"></div>
+                <div class="gallery-item"><img src="./img.jpg" alt="Resort Landscape" loading="lazy"></div>
+                <div class="gallery-item"><img src="./img2.jpg" alt="Evening Vibe" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FAQ SECTION
+         ========================================== -->
+    <section class="faq-section scroll-reveal">
+        <div class="container narrow">
+            <div class="section-header text-center">
+                <span class="overline">Questions</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">Where is Rinica Resort located?</button>
+                    <div class="accordion-body">
+                        <p>We are located in Ladsharai, Umsning, Ri Bhoi, Meghalaya (793104). We are on the left side of
+                            the main Guwahati-Shillong road, just after Thrills Fun Park.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Is there parking available?</button>
+                    <div class="accordion-body">
+                        <p>Yes, we have ample secure parking space for guests within the resort premises.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Do you have food facilities?</button>
+                    <div class="accordion-body">
+                        <p>Yes, we have an on-site restaurant serving breakfast and dinner with both local and standard
+                            cuisine options.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">What is the pool timing?</button>
+                    <div class="accordion-body">
+                        <p>Our pool is open from 7 AM to 7 PM daily. We have both an adult pool and a safe baby pool for
+                            children.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="./logo.jpg" alt="Rinica Logo" class="footer-logo">
+                    <p>Your hillside escape awaits.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/rinicaresort" target="_blank" class="social-btn instagram">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><strong>Phone:</strong><br>+91 81319 37463<br>+91 87940 64620</p>
+                    <p><strong>Address:</strong><br>Ladsharai, Umsning,<br>Ri Bhoi, Meghalaya 793104</p>
+                </div>
+
+                <div class="footer-reach">
+                    <h4>How to Reach</h4>
+                    <ul class="reach-steps">
+                        <li>🚗 Take Guwahati - Shillong Road</li>
+                        <li>📍 Cross Thrills Fun Park</li>
+                        <li>⬅️ Look for Rinica Resort on the Left</li>
+                    </ul>
+                    <a href="https://maps.google.com/?q=Rinica+Resort+Meghalaya" target="_blank"
+                        class="btn btn-outline btn-sm">Open in Maps</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rinica Resort. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918131937463" class="float-wa" target="_blank" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="30" height="30">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.669-.701c.937.513 1.944.782 2.791.782 3.181 0 5.768-2.587 5.768-5.767-.002-3.18-2.587-5.767-5.768-5.767zm0 10.37c-.777 0-1.748-.255-2.551-.692l-.184-.1-.129.034-1.533.402.408-1.494-.105-.178c-.532-.916-.798-1.738-.797-2.575.001-2.548 2.071-4.618 4.621-4.618 2.549 0 4.619 2.07 4.619 4.618s-2.07 4.618-4.62 4.618z" />
+        </svg>
+    </a>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox__nav lightbox__nav--prev" aria-label="Previous image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <button class="lightbox__nav lightbox__nav--next" aria-label="Next image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div class="lightbox__counter"><span id="lightbox-current">1</span> / <span id="lightbox-total">6</span></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span class="toast__icon">✓</span>
+        <span class="toast__message">Message here</span>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>
